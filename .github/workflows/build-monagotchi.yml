@@ -5,7 +5,7 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
-  workflow_dispatch:  # 允许在 Actions 页面手动触发编译
+  workflow_dispatch:  # 允许在 Actions 页面手动触发
 
 jobs:
   build:
@@ -25,11 +25,11 @@ jobs:
 
       - name: Build firmware
         run: |
-          pio run -e esp32c3  # 如果项目的 platformio.ini 中环境名不同，请相应修改
+          pio run -e esp32c3
 
       - name: Upload firmware artifact
         uses: actions/upload-artifact@v4
         with:
           name: monagotchi-firmware
-          path: .pio/build/*/firmware.bin
-          retention-days: 7  # 编译产物保留 7 天，可自行调整
+          path: .pio/build/esp32c3/firmware.bin
+          retention-days: 7
